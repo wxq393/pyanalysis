@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>朋友圈分析匹配系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 首页 -->
+    <div id="homePage" class="page active">
+        <div class="container">
+            <h1 class="app-title">朋友圈分析匹配</h1>
+            <p class="app-desc">上传TA的朋友圈截图，让AI帮你分析如何成为男女朋友</p>
+            <button id="startBtn" class="primary-btn">开始分析</button>
+            <div class="info-box">
+                <p>💡 提示：请上传至少5张朋友圈截图，支持JPG、PNG、WEBP格式</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 图片上传页 -->
+    <div id="uploadPage" class="page">
+        <div class="container">
+            <header class="page-header">
+                <button id="backToHome" class="back-btn">←</button>
+                <h2>上传朋友圈截图</h2>
+            </header>
+            
+            <div id="uploadArea" class="upload-area">
+                <div class="upload-placeholder">
+                    <div class="upload-icon">📸</div>
+                    <p>点击或拖拽上传图片</p>
+                    <p class="upload-tip">支持JPG、PNG、WEBP格式，单张不超过10MB</p>
+                </div>
+                <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" multiple>
+            </div>
+
+            <div id="previewArea" class="preview-area">
+                <!-- 预览图片将动态添加到这里 -->
+            </div>
+
+            <div class="upload-stats">
+                <p>已上传 <span id="uploadCount">0</span>/5 张图片</p>
+            </div>
+
+            <button id="analyzeBtn" class="primary-btn" disabled>开始分析</button>
+        </div>
+    </div>
+
+    <!-- 分析进度页 -->
+    <div id="analyzePage" class="page">
+        <div class="container">
+            <header class="page-header">
+                <button id="backToUpload" class="back-btn">←</button>
+                <h2>正在分析</h2>
+            </header>
+            
+            <div class="loading-area">
+                <div class="loading-spinner"></div>
+                <p class="loading-text">AI正在分析TA的朋友圈...</p>
+                <p class="loading-subtext">这可能需要1-2分钟，请耐心等待</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 分析报告页 -->
+    <div id="resultPage" class="page">
+        <div class="container">
+            <header class="page-header">
+                <button id="backToAnalyze" class="back-btn">←</button>
+                <div class="header-actions">
+                    <button id="shareBtn" class="action-btn">📤 分享</button>
+                    <button id="saveBtn" class="action-btn">💾 保存</button>
+                </div>
+            </header>
+            
+            <h2 class="result-title">分析报告</h2>
+            
+            <div id="resultContent" class="result-content">
+                <!-- 分析结果将动态添加到这里 -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
